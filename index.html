@@ -5932,8 +5932,8 @@
       // ZOHO CRM INTEGRATION (Edit endpointUrl / enabled / headers when ready)
       // =========================================================================
       const ZOHO_CRM_CONFIG = {
-        enabled: false, // Set true once your Zoho CRM Webhook or backend /api proxy URL is configured
-        endpointUrl: '', // e.g. 'https://flow.zoho.in/webhook/...' or '/api/zoho-crm'
+        enabled: true, // Set true once your Zoho CRM Webhook or backend /api proxy URL is configured
+        endpointUrl: 'https://0gr.275.mytemp.website/hc-reflections.php', // e.g. 'https://flow.zoho.in/webhook/...' or '/api/zoho-crm'
         module: 'Leads',
         headers: {
           'Content-Type': 'application/json'
@@ -6005,7 +6005,7 @@
             method: 'POST',
             headers: ZOHO_CRM_CONFIG.headers,
             body: JSON.stringify({ data: [payload] })
-          }).catch(function () {});
+          }).then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw new Error((j&&j.error)||('HTTP '+r.status));});}).catch(function(e){alert('Submission could not reach the server. Your reflection is saved on this device - please try again or contact HRD. ('+e.message+')');});
         }
         renderProcessSummary();
         return payload;
